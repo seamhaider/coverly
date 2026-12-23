@@ -220,7 +220,6 @@ input,.fields select{font-size:16px;padding:0 10px}.types{gap:7px}
 .breakdown{justify-content:center;flex-wrap:wrap;gap:5px 16px;margin:15px auto 0;font-weight:600}
 .breakdown>span:first-child{font-weight:400}
 @media(max-width:430px){.breakdown{column-gap:10px}}
-.credit small{display:block;margin-top:4px;font-size:12px}
 </style>
 </head>
 <body>
@@ -301,7 +300,6 @@ input,.fields select{font-size:16px;padding:0 10px}.types{gap:7px}
      <span class="fileTotal">PDF <b id="pdfCount">—</b></span>
      <span class="fileTotal">Word <b id="wordCount">—</b></span>
     </div>
-    <small data-t="প্রাথমিক হিসাব ১৭০ (ম্যানুয়ালি নির্ধারিত)|Includes a manually set starting count of 170"></small>
    </footer>
   </div>
  </form>
@@ -685,8 +683,6 @@ const downloadTotals = (() => {
    const el=$(key+'Count');
    const label=value.toLocaleString('en-US');
    if(el.textContent!==label)el.textContent=label;
-   const start=key==='total'?startingCounts.pdf+startingCounts.word:startingCounts[key];
-   el.title=tr('ম্যানুয়ালি নির্ধারিত প্রাথমিক হিসাব|Manually set starting count')+' '+start;
   }
  }
  async function request(format,increment=false){
